@@ -1,0 +1,13 @@
+[Unit]
+Description=Back up Food Agent web SQLite database
+
+[Service]
+Type=oneshot
+User=foodagent
+Group=foodagent
+ExecStart=/opt/food-agent/venv-web/bin/python /opt/food-agent/web-current/deploy/backup_web.py
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/food-agent-web

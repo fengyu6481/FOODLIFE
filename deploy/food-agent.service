@@ -1,0 +1,29 @@
+[Unit]
+Description=Food Agent Streamlit
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=foodagent
+Group=foodagent
+WorkingDirectory=/opt/food-agent/current
+EnvironmentFile=/etc/food-agent.env
+Environment=PYTHONUNBUFFERED=1
+Environment=HOME=/var/lib/food-agent
+Environment=FOOD_AGENT_DATA_DIR=/var/lib/food-agent
+Environment=FOOD_AGENT_PERSISTENCE=disabled
+Environment=DEEPSEEK_CHAT_MODEL=deepseek-flash
+Environment=DEEPSEEK_VISION_MODEL=deepseek-flash
+ExecStart=/opt/food-agent/venv-chat/bin/python -m streamlit run app.py --server.address=127.0.0.1 --server.port=8501 --server.headless=true --browser.gatherUsageStats=false --server.maxUploadSize=10
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/food-agent
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

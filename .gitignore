@@ -1,0 +1,61 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+
+# Python and editor artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv-food-validation/
+venv/
+.idea/
+.vscode/
+
+# Runtime data and generated deployment/validation artifacts
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+deploy/*.json
+deploy/artifacts/
+validation/
+tmp_pdf/
+tmp_review/
+frontend/node_modules/
+frontend/tsconfig.tsbuildinfo
+data/raw/submissions/
+/data/*
+!/data/README.md
+frontend/.plan-calendar-release/
+/work-fragments/
+
+# Course and personal materials kept outside the public application source
+/projects/
+/*.pdf
+/*.mp4
+/*.zip
+/答辩ppt模板.pptx
+/示例图片.jpg
+/微信图片_*.jpg
+/PPT大纲.md
+/队友任务完成情况核对_*.md
+/结题*.md
+/开题考察与整体规划.md
+/正式数据库建设与队友提交指南.md
+/实施与验收记录.md
+/选题.md
+/agents.md
+/validation-weekly-build.log
+
+# Working files outside the application source
+/p[0-9]*.png
+/pdf_text.txt
+~$*

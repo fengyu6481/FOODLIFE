@@ -1,0 +1,32 @@
+[Unit]
+Description=Food Agent production web API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=foodagent
+Group=foodagent
+WorkingDirectory=/opt/food-agent/web-current
+EnvironmentFile=/etc/food-agent.env
+Environment=PYTHONUNBUFFERED=1
+Environment=HOME=/var/lib/food-agent-web
+Environment=FOOD_AGENT_DATA_DIR=/var/lib/food-agent-web
+Environment=FOOD_AGENT_WEB_DATA=/var/lib/food-agent-web
+Environment=FOOD_AGENT_WEB_PRODUCTION=1
+Environment=DEEPSEEK_CHAT_MODEL=deepseek-flash
+Environment=DEEPSEEK_VISION_MODEL=deepseek-flash
+Environment=OMP_NUM_THREADS=1
+ExecStart=/opt/food-agent/venv-web/bin/python -m uvicorn web_api.app:create_app --factory --host 127.0.0.1 --port 8001 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/food-agent-web
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

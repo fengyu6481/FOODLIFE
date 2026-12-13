@@ -1,0 +1,21 @@
+.weekly-intake{margin:22px 0 18px;font-variant-numeric:tabular-nums}
+.intake-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:34px;color:var(--muted);font-size:12px}
+.intake-meta>span:first-child{font-weight:500;color:#59645c}.intake-meta small{margin-left:4px;font-size:11px;color:var(--muted)}
+.intake-legend{display:flex;align-items:center;gap:6px;font-size:11px}.intake-legend>i{width:8px;height:8px;border-radius:3px;background:var(--orange)}.intake-count{margin-left:8px;color:#92988f}
+.intake-chart{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);padding-bottom:48px}
+.intake-y-axis{position:relative;height:180px;font-size:10px;color:#8c948a}.intake-y-axis>span{position:absolute;right:10px;transform:translateY(-50%)}
+.intake-plot{position:relative;height:180px;min-width:0}.intake-grid{position:absolute;inset:0;pointer-events:none}.intake-grid>i{position:absolute;left:0;right:0;border-top:1px dashed #e7eae3}.intake-grid>i:last-child{border-top:1px solid #dce2d7}
+.intake-columns{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--day-count),minmax(0,1fr));gap:8px;padding:0 5px}
+.intake-column{position:relative;min-width:0;outline:none}.intake-bar-area{position:relative;display:flex;align-items:flex-end;justify-content:center;height:100%;border-radius:8px 8px 0 0;transition:background .18s}
+.intake-column:hover .intake-bar-area,.intake-column:focus-visible .intake-bar-area{background:rgba(237,241,233,.65)}
+.intake-column:focus-visible .intake-bar-area{outline:2px solid var(--green);outline-offset:3px}
+.intake-bar{position:relative;min-height:2px;width:56%;max-width:38px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#f4b17b 0%,#e88950 100%);box-shadow:inset 0 1px 0 #ffffff60;transition:filter .18s}
+.is-today .intake-bar{background:linear-gradient(180deg,#ed9558 0%,#dc7238 100%)}
+.intake-column:hover .intake-bar,.intake-column:focus-visible .intake-bar{filter:saturate(1.15)}
+.intake-value{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding-bottom:7px;color:#8b6446;font-size:11px;font-weight:600;white-space:nowrap}.is-today .intake-value{color:var(--orange-dark)}
+.intake-missing-mark{width:18px;height:3px;border-radius:3px;background:#d8ddd3;margin-bottom:1px}.intake-missing-label{position:absolute;bottom:14px;font-size:10px;white-space:nowrap;color:#92998f}
+.intake-date{position:absolute;top:100%;left:0;right:0;padding-top:10px;text-align:center;font-size:11px;color:#697464;white-space:nowrap}.intake-date small{display:block;margin-top:2px;font-size:10px;color:#9aa195}.is-today .intake-date{color:var(--orange-dark);font-weight:600}.is-today .intake-date small{color:var(--orange-dark)}
+.intake-tooltip{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translateX(-50%) translateY(4px);z-index:3;width:max-content;max-width:200px;padding:10px 12px;border-radius:9px;background:#334637;color:#fff;box-shadow:0 5px 18px #25382b20;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .16s,transform .16s;display:grid;gap:3px;font-size:12px}.intake-tooltip strong{font-size:11px;font-weight:500;color:#dce5d7}.intake-tooltip>span{font-weight:600}.intake-tooltip small{font-size:10px;color:#c0cfbc}.intake-column:hover .intake-tooltip,.intake-column:focus-visible .intake-tooltip{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.intake-column:first-child .intake-tooltip{left:0;transform:translateY(4px)}.intake-column:first-child:hover .intake-tooltip,.intake-column:first-child:focus-visible .intake-tooltip{transform:translateY(0)}.intake-column:last-child .intake-tooltip{left:auto;right:0;transform:translateY(4px)}.intake-column:last-child:hover .intake-tooltip,.intake-column:last-child:focus-visible .intake-tooltip{transform:translateY(0)}
+@media(max-width:600px){.intake-meta{align-items:flex-start}.intake-legend{flex-wrap:wrap;justify-content:flex-end;max-width:150px}.intake-count{width:100%;text-align:right;margin-left:0}.intake-columns{gap:3px;padding:0 2px}.intake-chart{grid-template-columns:38px minmax(0,1fr)}.intake-value{font-size:9px}.intake-date{font-size:10px}.intake-missing-label{font-size:9px}.intake-bar{width:60%}}
+@media(prefers-reduced-motion:reduce){.weekly-intake *{transition:none}}

@@ -1,0 +1,16 @@
+export type Settings={people:number;days:number;budget:number;max_prep_minutes:number;preferences:string[];allergies:string[];calorie_target:number|null;protein_target:number|null};
+export type Member={id:string;name:string;age:number|null;background:string[];allergies:string[];calorie_target:number|null;protein_target:number|null};
+export type Profile={nickname:string;avatar:string;members:Member[];settings:Settings};
+export type Amount={ingredient_id:string;quantity:number};
+export type Ingredient={id:string;canonical_id:string;name:string;group:string;category:string;unit:string;nutrition:(number|null)[];sodium_mg:number|null;allergens:string[];source:string;status:string;planning_ready:boolean;available:boolean;data_version:string};
+export type Nutrition={kcal:number|null;protein:number|null;carbs:number|null;fat:number|null};
+export type Dish={id:string;name:string;role:string;steps:string[];prep_minutes:number;portions:{member_id:string;ingredients:Record<string,number>}[]};
+export type Revision={conversation_id?:string;id:string;created_at:string;request:string;source:string;meals:{id:string;day:number;meal_type:string;dishes:Dish[]}[];audit:{meal_nutrition?:Record<string,Record<string,(number|null)[]>>;total_cost:number|null;shopping:Record<string,unknown>[];member_daily:Record<string,Record<string,(number|null)[]>>;hard_errors:string[];nutrition:string[];special:string[];data:string[]};evidence:{id:string;title:string;url:string;passage:string}[];context_snapshot:{settings:Settings;members?:Member[]}};
+export type Message={id:string;role:string;content:string;revision_id?:string|null};
+export type ConversationSummary={id:string;title:string;updated_at:string;preview:string};
+export type JournalPlan={id:string;conversation_id:string;revision_id:string;start_date:string;context:Context;food_data_version:string};
+export type Context={selected_member_ids?:string[]|null;conversation_id?:string;all_revisions?:Revision[];members?:Member[];settings?:Settings;planning_assumptions?:string[];revisions:Revision[];current_revision_id:string|null;messages:Message[];assistant_messages:Message[];pending_questions:string[]};
+export type FoodLog={id:string;title:string;date:string;meal_type:string;items:Amount[];nutrition:Nutrition;source?:string;photo_snapshot?:{foods:{name:string}[]};food_data_version?:string;source_plan_id?:string;meal_id?:string;member_id?:string};
+export type Stock={id:string;ingredient_id:string;quantity:number;expires:string|null};
+export type Fitness={goal:string;weight:number;calories:number;protein:number;training_days:number[]};
+export const defaults:Settings={people:1,days:1,budget:120,max_prep_minutes:45,preferences:[],allergies:[],calorie_target:null,protein_target:null};

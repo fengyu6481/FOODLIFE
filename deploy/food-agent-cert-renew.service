@@ -1,0 +1,8 @@
+[Unit]
+Description=Renew Food Agent TLS certificate
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/food-agent/venv-certbot/bin/certbot renew --quiet --deploy-hook "nginx -t && systemctl reload nginx"
